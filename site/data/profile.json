@@ -3,10 +3,10 @@
     {
       "id": "lightsaber",
       "year": "2026",
-      "conference": "Security",
-      "type": "Hardware security research · Co-author",
+      "conference": "CHES",
+      "type": "Conference poster · Team research",
       "title": "Lightsaber",
-      "description": "I co-authored Lightsaber, hardware security research that uncovered 17 vulnerabilities in OpenTitan SoC RTL."
+      "description": "I worked on Lightsaber with KattangalSec. Our team presented it as a hardware security research poster at CHES 2026 and placed third in HACK@CHES."
     },
     {
       "id": "cvip",
