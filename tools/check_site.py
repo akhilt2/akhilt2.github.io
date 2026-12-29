@@ -75,8 +75,8 @@ for path, page in pages.items():
         total_links += 1
 
 archive=pages['projects/index.html']
-assert set(archive.cards) == PROJECTS
-assert archive.filters == {'all', 'hardware', 'ai', 'software'}
+assert set(archive.cards) == PROJECTS | {'lightsaber'}
+assert archive.filters == {'all', 'hardware', 'ai', 'software', 'research'}
 assert set.union(*archive.cards.values()) == archive.filters-{'all'}
 assert {'theme','project-search','project-count','clear-filters','no-results'} <= set(archive.ids)
 assert PROJECTS | {'top','work','about','research','cvip','qip','lightsaber','contact','writing'} <= set(pages['index.html'].ids)
@@ -103,6 +103,11 @@ with diagram.open('rb') as image:
     header = image.read(24)
 assert header[:8] == b'\x89PNG\r\n\x1a\n' and header[12:16] == b'IHDR'
 assert struct.unpack('>II', header[16:24]) == (980, 211), 'Unexpected diagram dimensions'
+for filename in ('newsreader-latin.woff2', 'inter-latin.woff2', 'jetbrains-mono-latin.woff2'):
+    asset = ROOT / 'assets' / 'fonts' / filename
+    assert asset.read_bytes()[:4] == b'wOF2', (filename, 'invalid local font')
+for filename in ('newsreader-OFL.txt', 'inter-OFL.txt', 'jetbrainsmono-OFL.txt'):
+    assert 'SIL OPEN FONT LICENSE' in (ROOT / 'assets' / 'fonts' / filename).read_text(), filename
 assert (ROOT/'robots.txt').is_file()
 assert (ROOT/'sitemap.xml').is_file()
-print(f'PASS: {len(pages)} pages, {total_links} checked local references, 6 project cases, 2 notes, 4 filters, legacy home anchors, local runtime assets.')
+print(f'PASS: {len(pages)} pages, {total_links} checked local references, 6 project cases + Lightsaber research, 2 notes, 5 filters, legacy home anchors, local runtime assets.')

@@ -1,0 +1,11 @@
+{{ $archive := .archive }}
+{{ range where site.Data.profile.research "id" "lightsaber" }}
+<article class="project-card research-work" id="lightsaber" data-kind="hardware research">
+  <span class="row-index" aria-hidden="true">02</span>
+  <div class="project-content">
+    <div class="row-heading">{{ if $archive }}<h2><a href="/research/#lightsaber">{{ .title }}</a></h2>{{ else }}<h3><a href="/research/#lightsaber">{{ .title }}</a></h3>{{ end }}<span class="row-tag">SECURITY</span></div>
+    <p>{{ .description }}</p>
+  </div>
+  <div class="row-actions"><a class="text-link" href="/research/#lightsaber">Research <span aria-hidden="true">→</span></a></div>
+</article>
+{{ end }}

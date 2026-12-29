@@ -62,7 +62,7 @@
         if (match) visible += 1;
       }
       for (const button of filters) button.setAttribute('aria-pressed', String(button.dataset.filter === category));
-      count.textContent = visible + ' of ' + projects.length + ' projects';
+      count.textContent = 'Showing ' + visible + ' of ' + projects.length + ' entries';
       empty.hidden = visible !== 0;
     };
     controls.hidden = false;

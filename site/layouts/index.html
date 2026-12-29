@@ -1,34 +1,18 @@
 {{ define "main" }}
 <section class="intro" id="top" aria-labelledby="intro-title">
-  <div class="intro-main">
-    <p class="category">NIT Calicut · Kerala, India</p>
-    <h1 id="intro-title"><span>Hi, I’m Akhil.</span></h1>
-    <p class="intro-lead">Final-year ECE student at NIT Calicut.</p>
-    <p>I’m interested in processor design, embedded systems, robotics and AI. My recent work includes a RISC-V core, FPGA-based visual SLAM research and <a href="/research/#lightsaber">Lightsaber</a>, our hardware-security research project.</p>
-    <div class="intro-actions"><a class="button" href="/projects/">Explore projects <span aria-hidden="true">→</span></a><a class="text-link" href="https://github.com/akhilt2">GitHub ↗</a><a class="text-link" href="https://orcid.org/0009-0005-4483-1724">ORCID ↗</a></div>
-  </div>
-  <aside class="intro-side" aria-label="Recent research"><p class="category">Recent research</p><a href="/research/#lightsaber">Lightsaber <span>CHES 2026 · Team research</span></a><a href="/research/#cvip">FPGA acceleration for visual SLAM <span>CVIP 2026 · Accepted paper</span></a><a href="/research/#qip">Quantum state certification <span>QIP 2027 · Accepted poster</span></a></aside>
+  <p class="category intro-label">NIT Calicut · Kerala, India</p>
+  <h1 id="intro-title">Hi, I’m Akhil.</h1>
+  <p class="intro-lead">Final-year ECE student at NIT Calicut.</p>
+  <p>I’m interested in processor design, embedded systems, robotics and AI. My recent work includes a RISC-V core, FPGA-based visual SLAM research and <a href="/research/#lightsaber">Lightsaber</a>, our hardware-security research project.</p>
 </section>
 
 <section class="section" id="work" aria-labelledby="featured-title">
-  <div class="section-heading"><h2 id="featured-title">Featured projects</h2><a class="text-link" href="/projects/">All projects →</a></div>
+  <div class="section-heading"><h2 id="featured-title">Selected work</h2><a class="text-link" href="/projects/">View archive →</a></div>
   {{ $projects := (site.GetPage "/projects").RegularPages.ByWeight }}
-  <div class="feature-grid">
-    {{ range first 2 $projects }}{{ partial "project.html" . }}{{ end }}
-  </div>
-  <div class="project-index">
-    {{ range after 2 $projects }}
-    <article id="{{ .Slug }}"><div><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Description }}</p></div><a class="round-link" href="{{ .RelPermalink }}" aria-label="View {{ .Title }}">→</a></article>
-    {{ end }}
-  </div>
-</section>
-
-<section class="section" id="about" aria-labelledby="background-title">
-  <div class="section-heading"><h2 id="background-title">Education &amp; experience</h2><a class="text-link" href="/about/">More about me →</a></div>
-  <div class="home-experience">
-    {{ range first 3 site.Data.profile.experience }}
-    <article><p class="period">{{ .period }}</p><h3>{{ if .source }}<a href="{{ .source }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h3><p>{{ .description }}</p></article>
-    {{ end }}
+  <div class="editorial-list">
+    {{ range first 1 $projects }}{{ partial "project.html" (dict "page" . "number" 1 "archive" false) }}{{ end }}
+    {{ partial "lightsaber-work.html" (dict "archive" false) }}
+    {{ range $i, $project := after 1 $projects }}{{ partial "project.html" (dict "page" $project "number" (add $i 3) "archive" false) }}{{ end }}
   </div>
 </section>
 
@@ -37,12 +21,21 @@
   {{ partial "research.html" . }}
 </section>
 
+<section class="section" id="about" aria-labelledby="background-title">
+  <div class="section-heading"><h2 id="background-title">Education &amp; experience</h2><a class="text-link" href="/about/">More about me →</a></div>
+  <div class="home-experience">
+    {{ range first 3 site.Data.profile.experience }}
+    <article><div><h3>{{ if .source }}<a href="{{ .source }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h3><p>{{ .description }}</p></div><p class="period">{{ .period }}</p></article>
+    {{ end }}
+  </div>
+</section>
+
 <section class="section" id="writing" aria-labelledby="writing-title">
-  <div class="section-heading"><h2 id="writing-title">Notes &amp; writing</h2><a class="text-link" href="/writing/">All notes →</a></div>
+  <div class="section-heading"><h2 id="writing-title">Notes</h2><a class="text-link" href="/writing/">All notes →</a></div>
   {{ with site.GetPage "/writing" }}
   <div class="notes-list">
-    {{ range .RegularPages.ByWeight }}
-    <article><p class="category">Project note</p><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Description }}</p></article>
+    {{ range $i, $note := .RegularPages.ByWeight }}
+    <article><div><h3><a href="{{ $note.RelPermalink }}">{{ $note.Title }}</a></h3><p>{{ $note.Description }}</p></div><span class="row-index" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span></article>
     {{ end }}
   </div>
   <div class="existing-writing">{{ .Content }}</div>

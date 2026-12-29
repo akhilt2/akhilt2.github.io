@@ -1,17 +1,18 @@
 {{ if eq .Params.evidence "timing" }}
 <figure class="artifact timing-artifact">
-  <figcaption><span>Spartan-7 · Level 4</span><a href="https://github.com/akhilt2/RISC-V/blob/akhil_t/level4/pipeline/board_out_boolean/post_route_timing.rpt#L139-L144">Timing report ↗</a></figcaption>
-  <div class="timing-stats"><div><span><a href="https://github.com/akhilt2/RISC-V/blob/akhil_t/level4/pipeline/board_out_boolean/post_route_utilization.rpt#L35-L40">1,666 LUTs used</a></span><strong>5.11<small>%</small></strong></div><div><span>Setup slack</span><strong>−3.407<small> ns</small></strong></div></div>
-  <div class="utilization" role="img" aria-label="Slice look-up table utilization 5.11 percent"><span></span></div>
-  <p>100 MHz constraint. Setup timing not met.</p>
+  <figcaption><span>SYNTHESIS &amp; TIMING EVIDENCE</span><a href="https://github.com/akhilt2/RISC-V/blob/akhil_t/level4/pipeline/board_out_boolean/post_route_timing.rpt#L139-L144">Post-route report ↗</a></figcaption>
+  <dl class="metric-table">
+    <div><dt>LUT utilization</dt><dd><a href="https://github.com/akhilt2/RISC-V/blob/akhil_t/level4/pipeline/board_out_boolean/post_route_utilization.rpt#L35-L40">1,666 LUTs (5.11%)</a></dd></div>
+    <div><dt>Setup slack</dt><dd class="status-value">−3.407 ns (100 MHz target not met)</dd></div>
+    <div><dt>Target device</dt><dd>Spartan-7 FPGA</dd></div>
+  </dl>
 </figure>
 {{ else if eq .Params.evidence "caption" }}
 <figure class="artifact caption-artifact">
-  <figcaption><span>Example request · Local model</span><a href="https://github.com/akhilt2/Video-Captioning-Agent/blob/main/examples/tasks.json">tasks.json ↗</a></figcaption>
-  <div class="caption-summary">
-    <div class="caption-number"><strong>4</strong><span>caption styles</span></div>
-    <ul class="caption-styles" aria-label="Supported styles"><li>Formal</li><li>Sarcastic</li><li>Tech humour</li><li>Non-tech humour</li></ul>
-  </div>
-  <p class="caption-schema">Task fields: <code>task_id</code> · <code>video_url</code> · <code>styles</code></p>
+  <figcaption><span>EXAMPLE REQUEST</span><a href="https://github.com/akhilt2/Video-Captioning-Agent/blob/main/examples/tasks.json">tasks.json ↗</a></figcaption>
+  <dl class="metric-table">
+    <div><dt>Input fields</dt><dd><code>task_id</code> · <code>video_url</code> · <code>styles</code></dd></div>
+    <div><dt>Caption styles</dt><dd>4 — formal, sarcastic, technical humour, non-technical humour</dd></div>
+  </dl>
 </figure>
 {{ end }}

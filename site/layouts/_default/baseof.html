@@ -19,10 +19,12 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-{{ partial "header.html" . }}
-<main class="frame" id="main">
-{{ block "main" . }}{{ end }}
-</main>
-{{ partial "footer.html" . }}
+<div class="site-shell{{ if .IsHome }} is-home{{ end }}">
+  {{ partial "header.html" . }}
+  <main class="frame" id="main">
+  {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "footer.html" . }}
+</div>
 </body>
 </html>

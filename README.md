@@ -1,10 +1,10 @@
 # Akhil T — Personal portfolio
 
-An original Hugo site with a compact personal homepage, project archive and individual case studies, research, technical notes, and an about page. The design is inspired by personal engineering notebooks, not built from another person's template or copied assets. It links to public sources. The vibrant color system uses true white and true black canvases with theme-specific blue and gold accents; the featured panels visualize verified project artifacts rather than invented project images.
+An original Hugo implementation adapted from genuine Google Stitch-generated desktop, archive, case-study, dark-theme and mobile design references. It uses a flat editorial reading layout with a sticky identity rail, numbered work entries, research, technical notes and real case studies. All project descriptions, research credits and links are the verified portfolio content, not placeholder text from the design generator. It links to public sources. The design uses true white and true black canvases, hairline rules, restrained blue and gold accents and editorial typography; the featured panels visualize verified project artifacts rather than invented project images.
 
 ## Source and deployed files
 
-Edit the content, templates and CSS/JS in `site/`. The root-level HTML, CSS, JavaScript and generated route directories are the **built website**, kept in Git because GitHub Pages already publishes this branch's root. There is no build-time dependency on the hosting service and no external runtime CDN. `.nojekyll` remains enabled.
+Edit the content, templates and CSS/JS in `site/`. The root-level HTML, CSS, JavaScript and generated route directories are the **built website**, kept in Git because GitHub Pages already publishes this branch's root. There is no build-time dependency on the hosting service and no external runtime CDN. The local Newsreader, Inter and JetBrains Mono Latin font subsets are distributed under SIL Open Font License 1.1; their license notices are in `site/static/assets/fonts/`. `.nojekyll` remains enabled.
 
 ## Build and preview
 

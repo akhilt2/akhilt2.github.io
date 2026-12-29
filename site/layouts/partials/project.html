@@ -1,10 +1,19 @@
-<article class="project-card{{ if .Params.evidence }} featured-card{{ end }}" id="{{ .Slug }}" data-kind="{{ delimit .Params.disciplines " " }}">
-  {{ partial "evidence.html" . }}
-  <div class="card-body">
-    <p class="category">{{ .Params.discipline }}</p>
-    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-    <p>{{ .Description }}</p>
-    <ul class="tags" aria-label="Technologies">{{ range .Params.technologies }}<li>{{ . }}</li>{{ end }}</ul>
-    <div class="card-links"><a class="text-link" href="{{ .RelPermalink }}">Project details <span aria-hidden="true">→</span></a><a class="muted-link" href="{{ .Params.source }}">{{ .Params.source_label }} ↗</a></div>
+{{ $p := .page }}
+<article class="project-card" id="{{ $p.Slug }}" data-kind="{{ delimit $p.Params.disciplines " " }}">
+  <span class="row-index" aria-hidden="true">{{ printf "%02d" .number }}</span>
+  <div class="project-content">
+    <div class="row-heading">
+      {{ if .archive }}<h2><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>{{ else }}<h3><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>{{ end }}
+      {{ if eq $p.Slug "risc-v" }}<span class="row-tag">FPGA</span>{{ end }}
+    </div>
+    <p>{{ $p.Description }}</p>
+    {{ if eq $p.Params.evidence "timing" }}
+    <p class="metric-note">1,666 LUTs · 5.11% · setup slack −3.407 ns (100 MHz target not met) <a href="https://github.com/akhilt2/RISC-V/blob/akhil_t/level4/pipeline/board_out_boolean/post_route_timing.rpt#L139-L144" aria-label="Post-route timing report">Report ↗</a></p>
+    {{ end }}
+    {{ if .archive }}<ul class="tags" aria-label="Technologies">{{ range $p.Params.technologies }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+  </div>
+  <div class="row-actions">
+    <a class="text-link" href="{{ $p.RelPermalink }}">Case study <span aria-hidden="true">→</span></a>
+    {{ if .archive }}<a class="muted-link" href="{{ $p.Params.source }}">{{ $p.Params.source_label }} ↗</a>{{ end }}
   </div>
 </article>

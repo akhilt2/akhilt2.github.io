@@ -1,8 +1,9 @@
 {{ define "main" }}
 <article class="article" data-reading>
   <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/projects/">Projects</a><span>/</span><span>{{ .Title }}</span></nav>
-  <div class="page-title"><p class="category">{{ .Params.discipline }}</p><h1>{{ .Title }}</h1><p>{{ .Description }}</p><ul class="tags" aria-label="Technologies">{{ range .Params.technologies }}<li>{{ . }}</li>{{ end }}</ul></div>
+  <div class="page-title"><p class="category">{{ .Params.discipline }}{{ if eq .Slug "risc-v" }} · Spartan-7 · 01{{ else }} · {{ printf "%02d" (add .Params.weight 1) }}{{ end }}</p><h1>{{ .Title }}</h1><p>{{ .Description }}</p><ul class="tags" aria-label="Technologies">{{ range .Params.technologies }}<li>{{ . }}</li>{{ end }}</ul></div>
   <div class="article-actions">{{ with .Params.project_site }}<a class="button" href="{{ . }}">Project website ↗</a>{{ end }}<a class="{{ if .Params.project_site }}text-link{{ else }}button{{ end }}" href="{{ .Params.source }}">{{ .Params.source_label }} ↗</a><button type="button" class="copy-link" data-copy-link hidden>Copy link</button><span data-copy-status class="sr-only" aria-live="polite"></span></div>
+  <div class="prose">{{ .Content }}</div>
   {{ partial "evidence.html" . }}
   {{ if eq .Slug "risc-v" }}
   <figure class="documentation-figure">
@@ -10,9 +11,12 @@
     <figcaption>Pipeline architecture from the <a href="https://akhilt2.github.io/RISC-V/#5-pipeline-architecture">project documentation ↗</a>. Conceptual schematic, not a measured timing trace. <a href="/assets/riscv-pipeline-documentation.png">View full size.</a></figcaption>
   </figure>
   {{ end }}
-  <div class="prose">{{ .Content }}</div>
   {{ if eq .Slug "risc-v" }}<div class="related"><h2>Related note</h2><a href="/writing/risc-v-verification/">Testing a pipelined RISC-V core →</a></div>{{ end }}
   {{ if eq .Slug "video-captioning" }}<div class="related"><h2>Related note</h2><a href="/writing/video-captioning-workflow/">Choosing frames for video captioning →</a></div>{{ end }}
-  <a class="text-link" href="/projects/">← Back to all projects</a>
+  <nav class="article-pagination" aria-label="Case study navigation">
+    <a class="text-link" href="/projects/">← Return to work archive</a>
+    {{ if eq .Slug "risc-v" }}<a class="text-link" href="/research/#lightsaber">Next: Lightsaber →</a>
+    {{ else }}{{ $nextWeight := add .Params.weight 1 }}{{ range where (site.GetPage "/projects").RegularPages "Params.weight" $nextWeight }}<a class="text-link" href="{{ .RelPermalink }}">Next: {{ .Title }} →</a>{{ end }}{{ end }}
+  </nav>
 </article>
 {{ end }}
