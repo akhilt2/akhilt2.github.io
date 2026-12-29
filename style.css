@@ -134,6 +134,7 @@ main.frame {padding-block:64px 0}
 .existing-writing h2,.existing-writing h3 {font:500 24px/1.35 var(--serif);color:var(--ink);letter-spacing:-.01em;margin-bottom:8px}
 .existing-writing p:last-child {margin-bottom:0}
 .footer {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:baseline;padding:32px 0;margin-top:0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.contact-email {display:inline-block;max-width:100%;min-height:44px;padding-block:10px;overflow-wrap:anywhere}
 .footer strong {font-weight:500;color:var(--ink)}
 .footer p {font-size:13px;margin:4px 0 0}
 .footer nav {display:flex;gap:18px;flex-wrap:wrap}

@@ -17,6 +17,7 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__()
         self.ids, self.links, self.assets, self.cards = [], [], [], {}
+        self.emails = []
         self.filters, self.labels = set(), set()
         self.lang, self.h1 = None, 0
 
@@ -42,7 +43,11 @@ class Page(HTMLParser):
                 assert not r.scheme and not r.netloc, f'External runtime asset: {value}'
                 self.assets.append(value)
             elif tag == 'a':
-                assert not r.scheme or r.scheme == 'https', f'Unsupported link: {value}'
+                if r.scheme == 'mailto':
+                    assert value == 'mailto:akhilneelamparambil@gmail.com', f'Unapproved contact link: {value}'
+                    self.emails.append(value)
+                else:
+                    assert not r.scheme or r.scheme == 'https', f'Unsupported link: {value}'
                 if not r.scheme and not r.netloc: self.links.append(value)
 
 def parse(path):
@@ -67,6 +72,7 @@ def resolve(path, value):
 
 pages = {path:parse(path) for path in sorted(PAGES)}
 total_links = 0
+assert all(len(page.emails) == (2 if path == 'about/index.html' else 1) for path, page in pages.items()), 'Missing or duplicate approved contact link'
 for path, page in pages.items():
     for value in page.assets + page.links:
         target, fragment = resolve(path, value)

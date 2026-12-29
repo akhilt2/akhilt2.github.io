@@ -9,4 +9,5 @@ relativeURLs = false
 unsafe = false
 
 [params]
+email = 'akhilneelamparambil@gmail.com'
 description = 'Electronics and communication engineering student at NIT Calicut. Projects, research and technical notes.'
