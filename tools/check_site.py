@@ -85,7 +85,7 @@ assert set(archive.cards) == PROJECTS | {'lightsaber'}
 assert archive.filters == {'all', 'hardware', 'ai', 'software', 'research'}
 assert set.union(*archive.cards.values()) == archive.filters-{'all'}
 assert {'theme','project-search','project-count','clear-filters','no-results'} <= set(archive.ids)
-assert PROJECTS | {'top','work','about','research','cvip','qip','lightsaber','contact','writing'} <= set(pages['index.html'].ids)
+assert PROJECTS | {'top','work','about','research','cvip','qip','lightsaber','research-lightsaber','contact','writing'} <= set(pages['index.html'].ids)
 assert {'cvip','qip','lightsaber'} <= set(pages['research/index.html'].ids), 'Missing research entries'
 legacy = {
     'index.html': {'elsewhere'},
