@@ -4,6 +4,12 @@
   <div class="page-title"><p class="category">{{ .Params.discipline }}</p><h1>{{ .Title }}</h1><p>{{ .Description }}</p><ul class="tags" aria-label="Technologies">{{ range .Params.technologies }}<li>{{ . }}</li>{{ end }}</ul></div>
   <div class="article-actions">{{ with .Params.project_site }}<a class="button" href="{{ . }}">Project website ↗</a>{{ end }}<a class="{{ if .Params.project_site }}text-link{{ else }}button{{ end }}" href="{{ .Params.source }}">{{ .Params.source_label }} ↗</a><button type="button" class="copy-link" data-copy-link hidden>Copy link</button><span data-copy-status class="sr-only" aria-live="polite"></span></div>
   {{ partial "evidence.html" . }}
+  {{ if eq .Slug "risc-v" }}
+  <figure class="documentation-figure">
+    <a href="/assets/riscv-pipeline-documentation.png" aria-label="Open full-size RISC-V pipeline documentation image"><img src="/assets/riscv-pipeline-documentation.png" width="980" height="211" alt="Five-stage pipeline schematic from the project documentation: instruction fetch, decode, execute, memory, write-back and inter-stage registers."></a>
+    <figcaption>Pipeline architecture from the <a href="https://akhilt2.github.io/RISC-V/#5-pipeline-architecture">project documentation ↗</a>. Conceptual schematic, not a measured timing trace. <a href="/assets/riscv-pipeline-documentation.png">View full size.</a></figcaption>
+  </figure>
+  {{ end }}
   <div class="prose">{{ .Content }}</div>
   {{ if eq .Slug "risc-v" }}<div class="related"><h2>Related note</h2><a href="/writing/risc-v-verification/">Testing a pipelined RISC-V core →</a></div>{{ end }}
   {{ if eq .Slug "video-captioning" }}<div class="related"><h2>Related note</h2><a href="/writing/video-captioning-workflow/">From video clips to structured captions →</a></div>{{ end }}

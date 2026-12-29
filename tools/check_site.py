@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
 import sys
+import struct
 from xml.etree import ElementTree as ET
 
 ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).resolve().parents[1]).resolve()
@@ -82,6 +83,11 @@ assert PROJECTS | {'top','work','about','research','cvip','qip','contact','writi
 for file in (ROOT/'assets').glob('*.svg'):
     svg = ET.parse(file).getroot()
     assert svg.tag.endswith('svg') and 'viewBox' in svg.attrib and not any(e.tag.endswith('script') for e in svg.iter())
+diagram = ROOT / 'assets' / 'riscv-pipeline-documentation.png'
+with diagram.open('rb') as image:
+    header = image.read(24)
+assert header[:8] == b'\x89PNG\r\n\x1a\n' and header[12:16] == b'IHDR'
+assert struct.unpack('>II', header[16:24]) == (980, 211), 'Unexpected diagram dimensions'
 assert (ROOT/'robots.txt').is_file()
 assert (ROOT/'sitemap.xml').is_file()
 print(f'PASS: {len(pages)} pages, {total_links} checked local references, 6 project cases, 2 notes, 4 filters, legacy home anchors, local runtime assets.')

@@ -1,6 +1,6 @@
 # Akhil T — Personal portfolio
 
-An original Hugo site with a compact personal homepage, project archive and individual case studies, research, technical notes, and an about page. The design is inspired by personal engineering notebooks, not built from another person's template or copied assets. It links to public sources.
+An original Hugo site with a compact personal homepage, project archive and individual case studies, research, technical notes, and an about page. The design is inspired by personal engineering notebooks, not built from another person's template or copied assets. It links to public sources. The vibrant color system uses warm paper, cobalt, sunflower and coral accents; the featured panels visualize verified project artifacts rather than invented project images.
 
 ## Source and deployed files
 
@@ -19,4 +19,4 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Open <http://127.0.0.1:8000/>. The build script generates into a temporary directory, validates local routes and anchor links, then copies only approved generated files into the branch root. It does not delete unrelated files. Do not edit the generated HTML directly; change the corresponding source and regenerate.
 
-All public content works without JavaScript. Project filtering and search, persistent theme preferences, copy-link buttons, contextual menu closing and reading progress are progressive enhancements. No account credentials, analytics, scraped personal details or backend guestbook are included.
+All public content works without JavaScript. Project filtering and search, persistent theme preferences, copy-link buttons, contextual menu closing and reading progress are progressive enhancements. No account credentials, analytics, scraped personal details or backend guestbook are included. The RISC-V detail page includes a small screenshot of the original public [project documentation pipeline architecture](https://akhilt2.github.io/RISC-V/#5-pipeline-architecture) (conceptual schematic, not a measured timing trace), with a full-size link.

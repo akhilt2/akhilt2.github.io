@@ -17,7 +17,7 @@
     theme.innerHTML = dark
       ? '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
       : '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A8.7 8.7 0 0 1 10 3.5 8.8 8.8 0 1 0 20.5 14Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
-    document.querySelector('meta[name="theme-color"]').content = dark ? '#101921' : '#f8fafb';
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#10172a' : '#faf7ef';
   };
   if (theme) {
     applyTheme();

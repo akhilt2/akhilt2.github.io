@@ -7,7 +7,11 @@
 </figure>
 {{ else if eq .Params.evidence "caption" }}
 <figure class="artifact caption-artifact">
-  <figcaption><span>Example input</span><a href="https://github.com/akhilt2/Video-Captioning-Agent/blob/main/examples/tasks.json">tasks.json ↗</a></figcaption>
-  <dl><div><dt>task_id</dt><dd>task identifier</dd></div><div><dt>video_url</dt><dd>input video</dd></div><div><dt>styles</dt><dd>[formal, sarcastic,<br>humorous_tech,<br>humorous_non_tech]</dd></div></dl>
+  <figcaption><span>Example request · Local model</span><a href="https://github.com/akhilt2/Video-Captioning-Agent/blob/main/examples/tasks.json">tasks.json ↗</a></figcaption>
+  <div class="caption-summary">
+    <div class="caption-number"><strong>4</strong><span>caption styles</span></div>
+    <ul class="caption-styles" aria-label="Supported styles"><li>Formal</li><li>Sarcastic</li><li>Tech humour</li><li>Non-tech humour</li></ul>
+  </div>
+  <p class="caption-schema">Task fields: <code>task_id</code> · <code>video_url</code> · <code>styles</code></p>
 </figure>
 {{ end }}
