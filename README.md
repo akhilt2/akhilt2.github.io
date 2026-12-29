@@ -1,21 +1,17 @@
-# Akhil T · Engineering portfolio
+# Akhil T — Engineering & research
 
-A static, GitHub Pages-ready site with no build step, external fonts, analytics, or client-side framework. The featured work spans RISC-V processor design, applied AI and research.
+A dependency-free personal portfolio served by GitHub Pages. The projects and research descriptions cite their public repositories, reports and conference listings. The timing report excerpt distinguishes a design constraint from achieved setup timing; the video example contains input field names and supported styles, not a fabricated generated caption.
 
-## Preview
+## Preview and validate
 
-Run `python3 -m http.server 8000 --bind 127.0.0.1` in the project directory and open <http://127.0.0.1:8000/>.
+Run `python3 -m http.server 8000 --bind 127.0.0.1` in this directory and open <http://127.0.0.1:8000/>. No build step is required.
 
-## Structure
+- `python3 tools/check_site.py`: document integrity, section and case-study anchors, local assets, filters and labels
+- `node --check portfolio.js`: JavaScript syntax
+- Browser checks: project filter and search, empty-state reset, case-study deep links, keyboard navigation, compact screens, system/preferred theme, reduced motion, and no-script readability.
 
-- `index.html`: page content, case notes, publication sources and navigation
-- `style.css`: responsive layout, typography, color, focus indicators and print styles
-- `portfolio.js`: progressive enhancement for project filtering; all projects are visible without JavaScript
-- `assets/`: original, local schematic illustrations and monogram
-- `tools/check_site.py`: offline structural, link-target and asset checks
+All case study content and links work without JavaScript through native disclosure controls. JavaScript enhances the project search/filter, theme selection, direct linked cases, and contextual navigation. No analytics, third-party fonts, model services or external runtime dependencies are embedded.
 
-Run `python3 tools/check_site.py` to verify the local source. Browser checks should also cover keyboard navigation, filtering, design notes, narrow viewports and no-script fallback. The research figures are conceptual illustrations, not experimental results. Do not infer hardware timing closure from the pipeline illustration.
+## Deployment
 
-## Hosting
-
-The document root is this directory. GitHub Pages can serve it directly from the root of the configured source branch; `.nojekyll` skips Jekyll processing. A local commit is not evidence of a successful publish.
+GitHub Pages can serve this directory from the root of its configured source branch. `.nojekyll` keeps the site static. Verify the live site after publication instead of inferring deployment from a local commit or push alone.
