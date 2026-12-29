@@ -1,12 +1,20 @@
 {
   "research": [
     {
+      "id": "lightsaber",
+      "year": "2026",
+      "conference": "Security",
+      "type": "Hardware security research · Co-author",
+      "title": "Lightsaber",
+      "description": "I co-authored Lightsaber, hardware security research that uncovered 17 vulnerabilities in OpenTitan SoC RTL."
+    },
+    {
       "id": "cvip",
       "year": "2026",
       "conference": "CVIP",
       "type": "Conference paper · Co-author · Accepted",
       "title": "Hardware Accelerator for SIFT Descriptor Matching in Visual SLAM using FPGA",
-      "description": "We investigated FPGA acceleration for the descriptor-matching stage of a visual SLAM system.",
+      "description": "We worked on an FPGA accelerator for SIFT descriptor matching in visual SLAM.",
       "source": "https://cvip2026.nitc.ac.in/assets/CVIPAcceptedPapers.pdf#page=23",
       "source_label": "Conference accepted papers"
     },
@@ -16,40 +24,38 @@
       "conference": "QIP",
       "type": "Conference poster · Co-author · Accepted",
       "title": "Information loss and state certification under parallel local measurements",
-      "description": "Joint work with Mohammed Rehan Tadpatri on what can be learned about a quantum state from records of local measurements.",
+      "description": "Mohammed Rehan Tadpatri and I studied what information about a quantum state is lost when measurements are performed locally in parallel.",
       "source": "https://qipconference.org/2027/accepted-posters/",
       "source_label": "Conference accepted posters"
     }
   ],
   "experience": [
     {
-      "period": "2023–2027",
+      "period": "2023–2027 (expected)",
       "title": "National Institute of Technology Calicut",
-      "description": "B.Tech, Electronics & Communication Engineering; minor in Robotics & Automation."
+      "description": "B.Tech in Electronics and Communication Engineering, minor in Robotics and Automation."
     },
     {
       "period": "Summer 2026",
       "title": "Centre for Networked Intelligence, IISc Bengaluru",
-      "description": "Intern · Linux infrastructure, remote management and automation.",
+      "description": "Internship in Linux infrastructure, remote management and automation.",
       "source": "https://cni.iisc.ac.in/interns/"
     },
     {
       "period": "2025–2026",
       "title": "FOSSCell, NIT Calicut",
-      "description": "Secretary · Open-source student community, workshops and technical infrastructure.",
+      "description": "Secretary of the campus open-source student community. Helped organize workshops and maintain technical infrastructure.",
       "source": "https://www.fosscell.org/people"
     },
     {
       "period": "October 2026",
       "title": "HACK@CHES 2026",
-      "description": "Third place as a team in the hardware security challenge in Antalya, Türkiye."
+      "description": "Our team, KattangalSec, placed third at HACK@CHES 2026 in Antalya, Türkiye."
     },
     {
       "period": "October 2025",
       "title": "IROS 2025 · Team Shearforss",
-      "description": "One of eight finalist teams in the Vision-Language Manipulation in Open Tabletop Environments challenge.",
-      "extra_source": "https://www.worldnitcaa.com/newsroom/news/Request-for-Sponsorship-Support-NITC-Student-Team-at-International-Robotics-Conference",
-      "extra_label": "NITC team announcement"
+      "description": "Our team was one of eight finalists in the Vision-Language Manipulation in Open Tabletop Environments challenge."
     }
   ]
 }

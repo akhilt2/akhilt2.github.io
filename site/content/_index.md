@@ -1,4 +1,4 @@
 ---
 title: "Home"
-description: "Projects, research, and notes from Akhil T."
+description: "Akhil T, electronics and communication engineering student at NIT Calicut."
 ---

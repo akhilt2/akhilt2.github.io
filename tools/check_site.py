@@ -79,7 +79,22 @@ assert set(archive.cards) == PROJECTS
 assert archive.filters == {'all', 'hardware', 'ai', 'software'}
 assert set.union(*archive.cards.values()) == archive.filters-{'all'}
 assert {'theme','project-search','project-count','clear-filters','no-results'} <= set(archive.ids)
-assert PROJECTS | {'top','work','about','research','cvip','qip','contact','writing'} <= set(pages['index.html'].ids)
+assert PROJECTS | {'top','work','about','research','cvip','qip','lightsaber','contact','writing'} <= set(pages['index.html'].ids)
+assert {'cvip','qip','lightsaber'} <= set(pages['research/index.html'].ids), 'Missing research entries'
+legacy = {
+    'index.html': {'elsewhere'},
+    'writing/index.html': {'elsewhere'},
+    'projects/risc-v/index.html': {'implementation', 'instruction-dependencies', 'verification'},
+    'projects/sitesense/index.html': {'digital-twin', 'implementation', 'recognition'},
+    'projects/study-space/index.html': {'course-context', 'integration', 'scope'},
+    'projects/tuxcode/index.html': {'implementation', 'language-environments', 'team'},
+    'projects/koode/index.html': {'event-extraction', 'message-review', 'scope'},
+    'projects/video-captioning/index.html': {'frame-selection', 'local-inference', 'output'},
+    'writing/risc-v-verification/index.html': {'a-program-as-a-test', 'passing-simulation-is-not-timing-closure', 'when-forwarding-isnt-enough'},
+    'writing/video-captioning-workflow/index.html': {'an-interface-not-just-a-chat-response', 'choosing-a-compact-visual-input', 'running-the-model-locally'},
+}
+for path, anchors in legacy.items():
+    assert anchors <= set(pages[path].ids), (path, 'missing legacy article anchors')
 for file in (ROOT/'assets').glob('*.svg'):
     svg = ET.parse(file).getroot()
     assert svg.tag.endswith('svg') and 'viewBox' in svg.attrib and not any(e.tag.endswith('script') for e in svg.iter())

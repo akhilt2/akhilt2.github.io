@@ -1,4 +1,4 @@
 ---
 title: "Research"
-description: "Research collaborations and accepted conference contributions."
+description: "Our research, papers and posters."
 ---

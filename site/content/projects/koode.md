@@ -1,6 +1,6 @@
 {
   "title": "Koode",
-  "description": "A caregiver can send a WhatsApp update instead of filling out a form. Koode puts it on a shared timeline, where a care team can review the original message and mark the issue resolved.",
+  "description": "A WhatsApp-based care coordination prototype that organizes messages into a shared timeline.",
   "weight": 3,
   "slug": "koode",
   "discipline": "Software systems · Prototype",
@@ -17,14 +17,6 @@
   ]
 }
 
-## Message review
+{{< anchor "message-review" >}}{{< anchor "event-extraction" >}}With Koode, a caregiver can send a WhatsApp update instead of filling out a form. The prototype extracts structured events and shows them in a dashboard, where someone can review the original message and mark an issue as resolved. Intake has a fallback for AI service outages.
 
-Important updates can get lost in long message threads. The prototype keeps related events together for review.
-
-## Event extraction
-
-Structured event extraction, storage and a reviewer dashboard with source messages retained. It includes a fallback for service outages.
-
-## Scope
-
-A coordination tool and prototype, not a medical diagnosis or clinical decision system.
+{{< anchor "scope" >}}Koode is a coordination prototype, not a clinical decision system.

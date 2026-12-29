@@ -1,6 +1,6 @@
 {
   "title": "TuxCode",
-  "description": "A container-based coding platform built during Code.INIT() at NIT Calicut. Our team won first place.",
+  "description": "A container-based coding platform with environments for multiple programming languages.",
   "weight": 6,
   "slug": "tuxcode",
   "discipline": "Developer tools · Team project",
@@ -16,14 +16,4 @@
   ]
 }
 
-## Language environments
-
-Make it easier to work with multiple programming languages without setting up a different toolchain for each one.
-
-## Implementation
-
-Containerized language environments and an API layer to manage them.
-
-## Team
-
-Built with Rehan and Harshan during Code.INIT().
+{{< anchor "team" >}}{{< anchor "language-environments" >}}{{< anchor "implementation" >}}Rehan, Harshan and I built TuxCode at Code.INIT() in NIT Calicut. It uses dynamically allocated Docker containers for different language environments. Our team placed first at the hackathon in January 2025.

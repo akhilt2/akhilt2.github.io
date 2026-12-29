@@ -1,6 +1,6 @@
 {
   "title": "Study Space",
-  "description": "An extension to LearnHouse with an assistant grounded in individual courses and learning activities.",
+  "description": "A course-aware chat assistant and math rendering in the open-source learning platform LearnHouse.",
   "weight": 4,
   "slug": "study-space",
   "discipline": "Learning software",
@@ -18,14 +18,4 @@
   ]
 }
 
-## Course context
-
-Make a learning assistant work with the material a student is currently studying, rather than an isolated generic chat.
-
-## Integration
-
-Course and activity context, formatted mathematical expressions, and an API-backed chat integration in an existing learning platform.
-
-## Scope
-
-The project extends LearnHouse; the underlying platform and its contributors are credited in the repository.
+{{< anchor "course-context" >}}{{< anchor "integration" >}}{{< anchor "scope" >}}I worked on extending LearnHouse so its chat assistant can use the course and activity a learner is currently viewing. The extension includes MathJax rendering in the learning interface and chat. The underlying LearnHouse platform and its contributors are credited in the repository.

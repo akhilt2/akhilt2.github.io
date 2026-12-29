@@ -2,7 +2,7 @@
 {{ range site.Data.profile.research }}
   <article class="research-row" id="{{ .id }}">
     <div class="research-date"><strong>{{ .conference }}</strong><span>{{ .year }}</span></div>
-    <div><p class="category">{{ .type }}</p><h3>{{ .title }}</h3><p>{{ .description }}</p><a class="text-link" href="{{ .source }}">{{ .source_label }} ↗</a></div>
+    <div><p class="category">{{ .type }}</p><h3>{{ .title }}</h3><p>{{ .description }}</p>{{ if .source }}<a class="text-link" href="{{ .source }}">{{ .source_label }} ↗</a>{{ end }}</div>
   </article>
 {{ end }}
 </div>

@@ -1,7 +1,9 @@
 ---
 title: "About"
-description: "Education, experience, and the communities I work with."
+description: "NIT Calicut, IISc Bengaluru and FOSSCell."
 ---
-I’m a final-year Electronics and Communication Engineering student at the National Institute of Technology Calicut, with a minor in Robotics & Automation.
+I’m completing my B.Tech in Electronics and Communication Engineering at NIT Calicut, with a minor in Robotics and Automation.
 
-I enjoy working across the layers of an engineering system: understanding the hardware, designing the software around it, and testing whether an implementation actually behaves as expected. My projects have involved digital design, FPGAs, computer vision, robotics and applied AI. I have also been part of the open-source student community at NIT Calicut.
+In summer 2026, I interned at the Centre for Networked Intelligence, IISc Bengaluru, working on Linux infrastructure and remote management. I was also Secretary of FOSSCell, the open-source student community at NIT Calicut, from 2025 to 2026.
+
+I'm particularly interested in digital design, computer architecture and quantum information.

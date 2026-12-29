@@ -1,11 +1,11 @@
 ---
 title: "Writing"
-description: "Technical project notes and articles from the FOSSCell newsletter."
+description: "Notes from my projects and FOSSCell."
 type: writing
 weight: 30
 ---
-Notes on how the projects work, what the tests reveal, and the trade-offs behind the implementation.
+## FOSSCell newsletter {#elsewhere}
 
-## Elsewhere
+[Mastering Project Management with OpenProject](https://newsletter.fosscell.org/post/openproject/)
 
-[Mastering Project Management with OpenProject](https://newsletter.fosscell.org/post/openproject/) — a practical introduction to organizing projects, tasks and teams with open-source tools. Written with Dibyanshu Gandhi for the FOSSCell NITC newsletter, 1 February 2024.
+An introduction to managing projects with OpenProject, written with Dibyanshu Gandhi. Published on 1 February 2024.
