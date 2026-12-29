@@ -1,6 +1,6 @@
 # Akhil T — Personal portfolio
 
-An original Hugo site with a compact personal homepage, project archive and individual case studies, research, technical notes, and an about page. The design is inspired by personal engineering notebooks, not built from another person's template or copied assets. It links to public sources. The vibrant color system uses warm paper, cobalt, sunflower and coral accents; the featured panels visualize verified project artifacts rather than invented project images.
+An original Hugo site with a compact personal homepage, project archive and individual case studies, research, technical notes, and an about page. The design is inspired by personal engineering notebooks, not built from another person's template or copied assets. It links to public sources. The vibrant color system uses true white and true black canvases with theme-specific blue and gold accents; the featured panels visualize verified project artifacts rather than invented project images.
 
 ## Source and deployed files
 
