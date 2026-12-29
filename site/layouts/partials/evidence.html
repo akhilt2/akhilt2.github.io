@@ -1,13 +1,4 @@
-{{ if eq .Params.evidence "timing" }}
-<figure class="artifact timing-artifact">
-  <figcaption><span>SYNTHESIS &amp; TIMING EVIDENCE</span><a href="https://github.com/akhilt2/RISC-V/blob/akhil_t/level4/pipeline/board_out_boolean/post_route_timing.rpt#L139-L144">Post-route report ↗</a></figcaption>
-  <dl class="metric-table">
-    <div><dt>LUT utilization</dt><dd><a href="https://github.com/akhilt2/RISC-V/blob/akhil_t/level4/pipeline/board_out_boolean/post_route_utilization.rpt#L35-L40">1,666 LUTs (5.11%)</a></dd></div>
-    <div><dt>Setup slack</dt><dd class="status-value">−3.407 ns (100 MHz target not met)</dd></div>
-    <div><dt>Target device</dt><dd>Spartan-7 FPGA</dd></div>
-  </dl>
-</figure>
-{{ else if eq .Params.evidence "caption" }}
+{{ if eq .Params.evidence "caption" }}
 <figure class="artifact caption-artifact">
   <figcaption><span>EXAMPLE REQUEST</span><a href="https://github.com/akhilt2/Video-Captioning-Agent/blob/main/examples/tasks.json">tasks.json ↗</a></figcaption>
   <dl class="metric-table">

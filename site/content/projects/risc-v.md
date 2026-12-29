@@ -11,7 +11,6 @@
   ],
   "source": "https://github.com/akhilt2/RISC-V",
   "source_label": "Source code",
-  "evidence": "timing",
   "disciplines": [
     "hardware"
   ],
@@ -20,4 +19,4 @@
 
 {{< anchor "instruction-dependencies" >}}{{< anchor "implementation" >}}I worked on a five-stage RV32I implementation in Verilog. The project started with a single-cycle core and moved to a pipeline with forwarding and a load-use interlock. For Level 4, the test program was expanded to 69 instructions.
 
-{{< anchor "verification" >}}The Spartan-7 timing report is included: 100 MHz was the design constraint, and the implementation did not meet it. The board-level core supports word-sized memory accesses. A separate two-wide core is simulation-only.
+{{< anchor "verification" >}}The Spartan-7 implementation underwent synthesis and timing analysis but did not meet its timing constraint. The board-level core supports word-sized memory accesses. A separate two-wide core is simulation-only.

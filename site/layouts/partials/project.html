@@ -7,9 +7,6 @@
       {{ if eq $p.Slug "risc-v" }}<span class="row-tag">FPGA</span>{{ end }}
     </div>
     <p>{{ $p.Description }}</p>
-    {{ if and .archive (eq $p.Params.evidence "timing") }}
-    <p class="metric-note">1,666 LUTs · 5.11% · setup slack −3.407 ns (100 MHz target not met) <a href="https://github.com/akhilt2/RISC-V/blob/akhil_t/level4/pipeline/board_out_boolean/post_route_timing.rpt#L139-L144" aria-label="Post-route timing report">Report ↗</a></p>
-    {{ end }}
     {{ if .archive }}<ul class="tags" aria-label="Technologies">{{ range $p.Params.technologies }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
   </div>
   <div class="row-actions">
