@@ -3,7 +3,7 @@
 {{ range site.Data.profile.research }}
   <article class="research-row" id="{{ if and $onHome (eq .id "lightsaber") }}research-{{ end }}{{ .id }}">
     <div class="research-date"><strong>{{ .conference }}</strong><span>{{ .year }}</span></div>
-    <div class="research-content"><p class="category">{{ .type }}</p>{{ if $onHome }}<h3>{{ .title }}</h3>{{ else }}<h2>{{ .title }}</h2>{{ end }}<p>{{ .description }}</p>{{ if .source }}<a class="text-link" href="{{ .source }}">{{ .source_label }} ↗</a>{{ else if and $onHome (eq .id "lightsaber") }}<a class="text-link" href="/research/#lightsaber">Research details →</a>{{ end }}</div>
+    <div class="research-content"><p class="category">{{ .type }}</p>{{ if $onHome }}<h3>{{ .title }}</h3>{{ else }}<h2>{{ .title }}</h2>{{ end }}<p>{{ .description }}</p>{{ if .source }}<a class="text-link" href="{{ .source }}">{{ .source_label }} ↗</a>{{ end }}</div>
   </article>
 {{ end }}
 </div>
