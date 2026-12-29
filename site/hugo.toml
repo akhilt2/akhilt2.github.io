@@ -1,0 +1,12 @@
+baseURL = 'https://akhilt2.github.io/'
+languageCode = 'en'
+title = 'Akhil T'
+enableRobotsTXT = true
+disableKinds = ['taxonomy', 'term', 'RSS']
+relativeURLs = false
+
+[markup.goldmark.renderer]
+unsafe = false
+
+[params]
+description = 'Electronics and communication engineering student at NIT Calicut. Projects, research and technical notes.'

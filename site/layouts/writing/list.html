@@ -1,0 +1,7 @@
+{{ define "main" }}
+<div class="page-title"><p class="path-label">~/notes</p><h1>{{ .Title }}</h1><p>{{ .Description }}</p></div>
+<div class="notes-list archive-notes">{{ range .RegularPages.ByWeight }}
+<article><p class="category">Project note</p><h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2><p>{{ .Description }}</p><a class="text-link" href="{{ .RelPermalink }}">Read note →</a></article>
+{{ end }}</div>
+<div class="existing-writing prose">{{ .Content }}</div>
+{{ end }}

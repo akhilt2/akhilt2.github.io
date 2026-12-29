@@ -1,0 +1,5 @@
+<div class="timeline">
+{{ range site.Data.profile.experience }}
+  <article><p class="period">{{ .period }}</p><h3>{{ if .source }}<a href="{{ .source }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h3><p>{{ .description }}</p>{{ if .extra_source }}<a class="text-link" href="{{ .extra_source }}">{{ .extra_label }} ↗</a>{{ end }}</article>
+{{ end }}
+</div>

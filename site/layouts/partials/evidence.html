@@ -1,0 +1,13 @@
+{{ if eq .Params.evidence "timing" }}
+<figure class="artifact timing-artifact">
+  <figcaption><span>Spartan-7 · Level 4</span><a href="https://github.com/akhilt2/RISC-V/blob/akhil_t/level4/pipeline/board_out_boolean/post_route_timing.rpt#L139-L144">Timing report ↗</a></figcaption>
+  <div class="timing-stats"><div><span><a href="https://github.com/akhilt2/RISC-V/blob/akhil_t/level4/pipeline/board_out_boolean/post_route_utilization.rpt#L35-L40">1,666 LUTs used</a></span><strong>5.11<small>%</small></strong></div><div><span>Setup slack</span><strong>−3.407<small> ns</small></strong></div></div>
+  <div class="utilization" role="img" aria-label="Slice look-up table utilization 5.11 percent"><span></span></div>
+  <p>100 MHz constraint. Setup timing not met.</p>
+</figure>
+{{ else if eq .Params.evidence "caption" }}
+<figure class="artifact caption-artifact">
+  <figcaption><span>Example input</span><a href="https://github.com/akhilt2/Video-Captioning-Agent/blob/main/examples/tasks.json">tasks.json ↗</a></figcaption>
+  <dl><div><dt>task_id</dt><dd>task identifier</dd></div><div><dt>video_url</dt><dd>input video</dd></div><div><dt>styles</dt><dd>[formal, sarcastic,<br>humorous_tech,<br>humorous_non_tech]</dd></div></dl>
+</figure>
+{{ end }}

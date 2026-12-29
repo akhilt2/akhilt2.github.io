@@ -1,0 +1,11 @@
+{{ define "main" }}
+<div class="page-title"><p class="path-label">~/projects</p><h1>{{ .Title }}</h1><p>{{ .Description }}</p></div>
+<div class="project-controls" id="project-controls" hidden>
+  <div class="filters" role="group" aria-label="Filter by discipline"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="hardware" aria-pressed="false">Hardware</button><button type="button" data-filter="ai" aria-pressed="false">AI &amp; robotics</button><button type="button" data-filter="software" aria-pressed="false">Software</button></div>
+  <label class="search" for="project-search"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="sr-only">Search projects</span><input id="project-search" type="search" placeholder="Search projects" autocomplete="off"></label>
+</div>
+<p class="result-count" id="project-count" aria-live="polite" hidden></p>
+<div class="feature-grid archive-grid" id="project-list">{{ range .RegularPages.ByWeight }}{{ partial "project.html" . }}{{ end }}</div>
+<div class="no-results" id="no-results" hidden><p>No projects match your search.</p><button class="button" type="button" id="clear-filters">Clear search and filters</button></div>
+<p class="archive-footer">More repositories and experiments on <a href="https://github.com/akhilt2?tab=repositories">GitHub ↗</a>.</p>
+{{ end }}

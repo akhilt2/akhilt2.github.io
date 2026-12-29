@@ -1,0 +1,4 @@
+{{ $current := .Section }}
+{{ range slice (dict "path" "/projects/" "name" "projects" "section" "projects") (dict "path" "/research/" "name" "research" "section" "research") (dict "path" "/writing/" "name" "notes" "section" "writing") (dict "path" "/about/" "name" "about" "section" "about") }}
+<a href="{{ .path }}" {{ if eq $current .section }}aria-current="page"{{ end }}><span aria-hidden="true">~/</span>{{ .name }}</a>
+{{ end }}

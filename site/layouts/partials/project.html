@@ -1,0 +1,10 @@
+<article class="project-card{{ if .Params.evidence }} featured-card{{ end }}" id="{{ .Slug }}" data-kind="{{ delimit .Params.disciplines " " }}">
+  {{ partial "evidence.html" . }}
+  <div class="card-body">
+    <p class="category">{{ .Params.discipline }}</p>
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <p>{{ .Description }}</p>
+    <ul class="tags" aria-label="Technologies">{{ range .Params.technologies }}<li>{{ . }}</li>{{ end }}</ul>
+    <div class="card-links"><a class="text-link" href="{{ .RelPermalink }}">Project details <span aria-hidden="true">→</span></a><a class="muted-link" href="{{ .Params.source }}">{{ .Params.source_label }} ↗</a></div>
+  </div>
+</article>

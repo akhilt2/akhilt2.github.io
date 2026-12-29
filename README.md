@@ -1,17 +1,22 @@
-# Akhil T — Engineering & research
+# Akhil T — Personal portfolio
 
-A dependency-free personal portfolio served by GitHub Pages. The projects and research descriptions cite their public repositories, reports and conference listings. The timing report excerpt distinguishes a design constraint from achieved setup timing; the video example contains input field names and supported styles, not a fabricated generated caption.
+An original Hugo site with a compact personal homepage, project archive and individual case studies, research, technical notes, and an about page. The design is inspired by personal engineering notebooks, not built from another person's template or copied assets. It links to public sources.
 
-## Preview and validate
+## Source and deployed files
 
-Run `python3 -m http.server 8000 --bind 127.0.0.1` in this directory and open <http://127.0.0.1:8000/>. No build step is required.
+Edit the content, templates and CSS/JS in `site/`. The root-level HTML, CSS, JavaScript and generated route directories are the **built website**, kept in Git because GitHub Pages already publishes this branch's root. There is no build-time dependency on the hosting service and no external runtime CDN. `.nojekyll` remains enabled.
 
-- `python3 tools/check_site.py`: document integrity, section and case-study anchors, local assets, filters and labels
-- `node --check portfolio.js`: JavaScript syntax
-- Browser checks: project filter and search, empty-state reset, case-study deep links, keyboard navigation, compact screens, system/preferred theme, reduced motion, and no-script readability.
+## Build and preview
 
-All case study content and links work without JavaScript through native disclosure controls. JavaScript enhances the project search/filter, theme selection, direct linked cases, and contextual navigation. No analytics, third-party fonts, model services or external runtime dependencies are embedded.
+Use [Hugo](https://gohugo.io/installation/linux/) v0.144.2 (the version used for this build), obtained from its [official release](https://github.com/gohugoio/hugo/releases/tag/v0.144.2). Verify the published release checksum before running its executable. An extended edition is not required.
 
-## Deployment
+```sh
+HUGO_BIN=/path/to/hugo python3 tools/build_site.py
+python3 tools/check_site.py
+node --check portfolio.js
+python3 -m http.server 8000 --bind 127.0.0.1
+```
 
-GitHub Pages can serve this directory from the root of its configured source branch. `.nojekyll` keeps the site static. Verify the live site after publication instead of inferring deployment from a local commit or push alone.
+Open <http://127.0.0.1:8000/>. The build script generates into a temporary directory, validates local routes and anchor links, then copies only approved generated files into the branch root. It does not delete unrelated files. Do not edit the generated HTML directly; change the corresponding source and regenerate.
+
+All public content works without JavaScript. Project filtering and search, persistent theme preferences, copy-link buttons, contextual menu closing and reading progress are progressive enhancements. No account credentials, analytics, scraped personal details or backend guestbook are included.
